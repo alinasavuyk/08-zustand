@@ -8,9 +8,10 @@ type Props = {
   params: Promise<{ slug: string[] }>;
 };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-     const {slug: tag} = await params;
-   const searchTag = tag[0] === "all" ? undefined : tag;
-  
+     const {slug} = await params;
+  const rawTag = slug[0];
+  const isAll = rawTag === "all" || !rawTag;
+  const searchTag = isAll ? "all" : rawTag;
   return {
     title: `Note: ${searchTag ? searchTag : "all"} Notes`,
     description: `List of ${searchTag} notes`,

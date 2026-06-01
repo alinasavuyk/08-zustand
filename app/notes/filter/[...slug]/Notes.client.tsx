@@ -10,7 +10,6 @@ import {fetchNotes} from '@/lib/api'
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
-import { ToastContainer} from 'react-toastify';
 import { NoteTag } from '@/types/note';
 import Link from "next/link";
 
@@ -19,7 +18,6 @@ type Props = {
 };
 
 function NotesClient({ tag }: Props) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [page, setPage]=useState(1)
   const [search, setSearch] = useState('');
 
@@ -32,8 +30,6 @@ function NotesClient({ tag }: Props) {
   const notes=data?.notes ?? []
   const totalPages = data?.totalPages ?? 0;
 
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
 
   const handlePageClick = (selectedItem: { selected: number }) => {
   setPage(selectedItem.selected + 1);
@@ -62,7 +58,6 @@ function NotesClient({ tag }: Props) {
     {noResults && <SearchError search={search}/>}
     {notes.length > 0 && <NoteList notes={notes} />}
     </main>
-    <ToastContainer autoClose={2000}/>
     </div>
     )}
 
