@@ -2,9 +2,10 @@ import css from './SearchBox.module.css';
 
 interface SearchBoxProps {
  onSearch: (value:string) => void;
+ value: string;
 }
 
-function SearchBox({ onSearch }: SearchBoxProps) {
+function SearchBox({value, onSearch }: SearchBoxProps) {
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     onSearch(event.target.value);
   }
@@ -13,6 +14,7 @@ function SearchBox({ onSearch }: SearchBoxProps) {
   className={css.input}
   type="text"
   placeholder="Search notes"
+  value={value}
   onChange={handleChange}
  />
 

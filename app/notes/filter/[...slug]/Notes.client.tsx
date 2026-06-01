@@ -32,7 +32,7 @@ function NotesClient({ tag }: Props) {
 
 
   const handlePageClick = (selectedItem: { selected: number }) => {
-  setPage(selectedItem.selected + 1);
+    setPage(selectedItem.selected + 1);
   };
 
   const updateSearch = useDebouncedCallback(
@@ -46,7 +46,7 @@ function NotesClient({ tag }: Props) {
   return (
     <div className={css.app}>
     <header className={css.toolbar}>
-    <SearchBox onSearch={updateSearch} />
+    <SearchBox onSearch={updateSearch} value={search} />
     {totalPages > 1 && (
     <Pagination page={page} onPageChange={handlePageClick}  totalPages={totalPages}/>
     )}
